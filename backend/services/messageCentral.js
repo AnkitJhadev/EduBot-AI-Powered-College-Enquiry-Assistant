@@ -2,8 +2,12 @@ const axios = require('axios');
 
 // Message Central API configuration
 const MESSAGE_CENTRAL_BASE_URL = 'https://cpaas.messagecentral.com/verification/v3';
-const CUSTOMER_ID = process.env.MESSAGE_CENTRAL_CUSTOMER_ID || 'C-88D511C645354BC';
-const AUTH_TOKEN = process.env.MESSAGE_CENTRAL_AUTH_TOKEN || 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJDLTg4RDUxMUM2NDUzNTRCQyIsImlhdCI6MTc2MzAyMjA5NiwiZXhwIjoxOTIwNzAyMDk2fQ.KECOqHMJWclb9rbUSDtts3jO11qxApb6Yml5LIM8RfCh5_yZnXAWnS6L33HsgtbUGNJbDyAMJcFN3TOKyET7UA';
+const CUSTOMER_ID = process.env.MESSAGE_CENTRAL_CUSTOMER_ID;
+const AUTH_TOKEN = process.env.MESSAGE_CENTRAL_AUTH_TOKEN;
+
+if (!CUSTOMER_ID || !AUTH_TOKEN) {
+  throw new Error('MESSAGE_CENTRAL_CUSTOMER_ID and MESSAGE_CENTRAL_AUTH_TOKEN must be set');
+}
 
 /**
  * Send OTP via Message Central
